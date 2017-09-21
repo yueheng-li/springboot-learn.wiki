@@ -1,10 +1,15 @@
+```
+*  *  *     *    *    *   *
+秒 分 小时   日   月   周  年
+
+
+```
 ```java
 package cn.learn.mutil.datasource.scheduling;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
-
 /**
  * "0 0 * * * *" = the top of every hour of every day.
  * "* /10 * * * * *" = every ten seconds.
