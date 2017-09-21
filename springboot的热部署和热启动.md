@@ -1,0 +1,29 @@
+# springboot的热部署和热启动
+POM文件下面的部分追加
+```
+一、热启动：
+	</dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-devtools</artifactId>
+                <optional>true</optional>
+           </dependency>
+	</dependencies>
+二、热交换或热部署
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			   	<dependencies> 
+                    <!--springloaded  hot deploy --> 
+                    <dependency> 
+                        <groupId>org.springframework</groupId> 
+                        <artifactId>springloaded</artifactId> 
+                        <version>1.2.4.RELEASE</version>
+                    </dependency> 
+                </dependencies> 
+			</plugin>
+		</plugins>
+	</build>
+```
