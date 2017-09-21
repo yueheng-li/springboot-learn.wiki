@@ -1,4 +1,4 @@
-# springboot 全局异常处理
+# springboot 全局异常处理，并返回异常的堆信息。
 ```java
 package cn.learn.mutil.datasource.advice;
 
