@@ -12,7 +12,7 @@ public class LearnSpringBatchApplication {
 ```
 
 ## Scheduler追加
-```
+```java
 package cn.learn.spring.batch.scheduler;
 
 import org.springframework.batch.core.Job;
@@ -58,7 +58,7 @@ public class RunScheduler {
 ```
 
 ## job追加定时器方法
-```
+```java
 	@Bean
 	public RunScheduler scheduler() {
 		RunScheduler scheduler = new RunScheduler();
