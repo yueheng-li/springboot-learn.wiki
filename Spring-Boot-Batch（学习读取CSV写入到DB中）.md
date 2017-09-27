@@ -54,7 +54,7 @@ John,Doe
 ```
 
 ## 代码作成
-```
+```java
 domain:
 package cn.learn.spring.batch.domain;
 public class Person {
@@ -293,3 +293,23 @@ public class PersonItemProcessor implements ItemProcessor<Person, Person> {
 }
 ```
 
+## 执行后LOG
+```
+2017-09-27 13:04:22.400  INFO 3656 --- [           main] o.s.b.c.l.support.SimpleJobLauncher      : Job: [FlowJob: [name=importUserJob]] launched with the following parameters: [{run.id=1, -spring.output.ansi.enabled=always}]
+2017-09-27 13:04:22.437  INFO 3656 --- [           main] o.s.batch.core.job.SimpleStepHandler     : Executing step: [step1]
+2017-09-27 13:04:22.452  INFO 3656 --- [           main] c.l.s.b.processor.PersonItemProcessor    : Converting (firstName: Jill, lastName: Doe) into (firstName: JILL, lastName: DOE)
+2017-09-27 13:04:22.452  INFO 3656 --- [           main] c.l.s.b.processor.PersonItemProcessor    : Converting (firstName: Joe, lastName: Doe) into (firstName: JOE, lastName: DOE)
+2017-09-27 13:04:22.452  INFO 3656 --- [           main] c.l.s.b.processor.PersonItemProcessor    : Converting (firstName: Justin, lastName: Doe) into (firstName: JUSTIN, lastName: DOE)
+2017-09-27 13:04:22.452  INFO 3656 --- [           main] c.l.s.b.processor.PersonItemProcessor    : Converting (firstName: Jane, lastName: Doe) into (firstName: JANE, lastName: DOE)
+2017-09-27 13:04:22.452  INFO 3656 --- [           main] c.l.s.b.processor.PersonItemProcessor    : Converting (firstName: John, lastName: Doe) into (firstName: JOHN, lastName: DOE)
+2017-09-27 13:04:22.484  INFO 3656 --- [           main] .s.b.l.JobCompletionNotificationListener : !!! JOB FINISHED! Time to verify the results
+2017-09-27 13:04:22.484  INFO 3656 --- [           main] .s.b.l.JobCompletionNotificationListener : Found <firstName: JILL, lastName: DOE> in the database.
+2017-09-27 13:04:22.484  INFO 3656 --- [           main] .s.b.l.JobCompletionNotificationListener : Found <firstName: JOE, lastName: DOE> in the database.
+2017-09-27 13:04:22.484  INFO 3656 --- [           main] .s.b.l.JobCompletionNotificationListener : Found <firstName: JUSTIN, lastName: DOE> in the database.
+2017-09-27 13:04:22.484  INFO 3656 --- [           main] .s.b.l.JobCompletionNotificationListener : Found <firstName: JANE, lastName: DOE> in the database.
+2017-09-27 13:04:22.484  INFO 3656 --- [           main] .s.b.l.JobCompletionNotificationListener : Found <firstName: JOHN, lastName: DOE> in the database.
+2017-09-27 13:04:22.484  INFO 3656 --- [           main] o.s.b.c.l.support.SimpleJobLauncher      : Job: [FlowJob: [name=importUserJob]] completed with the following parameters: [{run.id=1, -spring.output.ansi.enabled=always}] and the following status: [COMPLETED]
+2017-09-27 13:04:22.484  INFO 3656 --- [           main] c.l.s.batch.LearnSpringBatchApplication  : Started LearnSpringBatchApplication in 2.687 seconds (JVM running for 3.306)
+2017-09-27 13:04:22.499  INFO 3656 --- [       Thread-3] s.c.a.AnnotationConfigApplicationContext : Closing org.springframework.context.annotation.AnnotationConfigApplicationContext@58134517: startup date [Wed Sep 27 13:04:20 CST 2017]; root of context hierarchy
+2017-09-27 13:04:22.515  INFO 3656 --- [       Thread-3] o.s.j.e.a.AnnotationMBeanExporter        : Unregistering JMX-exposed beans on shutdown
+```
