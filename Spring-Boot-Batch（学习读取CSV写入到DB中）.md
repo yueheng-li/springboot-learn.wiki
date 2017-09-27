@@ -1,3 +1,6 @@
+# 参照
+[source](https://github.com/yueheng-li/springboot-learn/tree/master/batch/LearnSpringBatch)
+
 ## import mysql data;
 ```
 create database batch;
