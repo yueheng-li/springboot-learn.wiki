@@ -148,5 +148,8 @@
     </context>
 </generatorConfiguration>
 ```
-
-## 执行生成mapper，pojo，xml文件RUN⇒Run　Configurations　m2 maven build选项新建maven执行文件，然后base directory，goals：mybatis-generator:generate -e 执行生成对应文件
+```
+## 执行生成mapper，pojo，xml文件
+RUN⇒Run　Configurations　m2 maven build选项新建maven执行文件，
+然后base directory，goals：mybatis-generator:generate -e 执行生成对应文件
+```
